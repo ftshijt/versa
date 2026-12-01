@@ -82,7 +82,7 @@ We include x mark if the metric is auto-installed in versa.
 | 60 |   | WhiSQA single/multi-head (checkpoint parity pending) | whisqa | whisqa_mos; optional quality dimensions | [Setup and validation](pretrained_mos.md) | [paper](https://arxiv.org/abs/2508.02210) |
 | 61 |   | DNSMOS-C dataset-specific (checkpoint parity pending) | dnsmos_c | dnsmos_c_mean, dnsmos_c_variance | [Setup and validation](pretrained_mos.md) | [paper](https://arxiv.org/abs/2606.26903) |
 | 62 |   | Distill-MOS variant 7 (adapter; checkpoint parity pending) | distill_mos | distill_mos | [Setup and validation](distill_mos.md) | [paper](https://arxiv.org/abs/2502.05356) |
-
+| 63 |   | Vox-Profile WavLM speaker and speech traits | vox_profile | vox_profile_<trait>_<label>; vox_profile_age_years | [Setup and outputs](vox_profile.md) | [paper](https://openreview.net/forum?id=qmGQoZfkEN) |
 
 ### Dependent Metrics
 |Number| Auto-Install | Metric Name  (Auto-Install)  | Key in config | Key in report |  Code Source                                                                                                     | References                                                                                       |

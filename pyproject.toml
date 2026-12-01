@@ -63,6 +63,14 @@ songeval = [
     "omegaconf>=2.3,<3",
     "safetensors",
 ]
+vox_profile = [
+    "huggingface-hub>=0.31.4,<1",
+    "loralib==0.1.2",
+    "speechbrain==1.0.3",
+    "torch>=2.6,<2.9",
+    "torchaudio>=2.6,<2.9",
+    "transformers==4.46.3",
+]
 audio = [
     "audioread",
     "ci-sdr",

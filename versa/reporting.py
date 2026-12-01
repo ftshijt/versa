@@ -300,7 +300,7 @@ def summarize_groups(
 
     Missing group fields become ``unknown``. Groups with no finite values for
     a metric are omitted from its ranking; unknown direction sorts descending.
-    Predictive variance is excluded from rankings."""
+    Predictive variance and profiling fields are excluded from rankings."""
     grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     for record in records:
         grouped[str(record.get(group_by, "unknown"))].append(record)
@@ -521,6 +521,8 @@ def metric_category(metric: str, registry: Optional[MetricRegistry] = None) -> s
     for category, names in METRIC_CATEGORIES.items():
         if normalized in {name.lower() for name in names}:
             return category
+    if _is_vox_profile(metric):
+        return "audio_features"
     if any(token in normalized for token in ["wer", "cer"]):
         return "asr_wer_cer"
     if any(token in normalized for token in ["similarity", "sim"]):
@@ -536,13 +538,21 @@ def metric_category(metric: str, registry: Optional[MetricRegistry] = None) -> s
     return "other"
 
 
+def _is_vox_profile(metric: str) -> bool:
+    """Recognize Vox-Profile outputs, including prefixed aggregate columns."""
+    return any(
+        candidate == "vox_profile" or candidate.startswith("vox_profile_")
+        for candidate in _metric_name_candidates(metric.lower())
+    )
+
+
 def _is_undirected_metric(
     metric: str, registry: Optional[MetricRegistry] = None
 ) -> bool:
-    """Identify uncertainty outputs that must not receive quality rankings."""
+    """Identify descriptive outputs with no preferred direction."""
     metadata = _metadata_for_metric(metric, registry)
     normalized = _strip_prefix(metadata.name if metadata else metric).lower()
-    return normalized == "dnsmos_c_variance"
+    return normalized == "dnsmos_c_variance" or _is_vox_profile(metric)
 
 
 def metric_direction(

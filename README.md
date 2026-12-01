@@ -141,6 +141,10 @@ On first use, VERSA downloads a pinned SongEval checkout into
 `versa_cache/SongEval` and MuQ into `versa_cache/huggingface`. For a fully local
 run, set `model_dir`, `muq_model`, and `offline: true` in the YAML.
 
+Vox-Profile is an optional speech profiling metric with selectable WavLM heads
+for accent, emotion, speech flow, voice quality, and age/sex estimates. See the
+[Vox-Profile guide](docs/vox_profile.md) for installation and scoring.
+
 MAPSS is an optional multi-source metric for source-separation systems. Its
 backend supports Python 3.10--3.12 and constrains `transformers<4.53`, so install
 it in a compatible environment instead of adding it to the VERSA base install:

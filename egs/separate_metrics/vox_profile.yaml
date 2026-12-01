@@ -1,0 +1,11 @@
+- name: vox_profile
+  model_dir: versa_cache/vox-profile-release
+  # Each selected profile loads a separate WavLM-large checkpoint.
+  profiles:
+    - categorical_emotion
+    # - dimensional_emotion
+    # - speech_flow
+    # - voice_quality
+    # - broad_accent
+    # - narrow_accent
+    # - age_sex

@@ -225,6 +225,11 @@ METRIC_MODULES = (
         "Please install SongEval dependencies following tools/install_songeval.sh",
     ),
     MetricModuleSpec(
+        "versa.utterance_metrics.vox_profile",
+        ("VoxProfileMetric", "register_vox_profile_metric"),
+        "Please install Vox-Profile following tools/install_vox_profile.sh",
+    ),
+    MetricModuleSpec(
         "versa.utterance_metrics.mapss",
         ("MapssMetric", "register_mapss_metric"),
         "Please install MAPSS following tools/install_mapss.sh",
